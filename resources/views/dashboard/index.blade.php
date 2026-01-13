@@ -1,0 +1,98 @@
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Dashboard') }}
+        </h2>
+    </x-slot>
+
+    <div class="py-12 px-6 flex flex-col gap-4">
+        
+     <!--Overview card-->
+     <div class="grid grid-cols-3 gap-4">
+         <!--Total Jobs-->
+        <div class="p-6 bg-white overflow-hidden shadow-sm sm:rounded-lg">
+           <h3 class="text-lg font-medium text-gray-900">Active Users</h3>
+           <p class="text-3xl font-bold text-indigo-600">{{$analytics['activeUsers']}}</p>
+           <p class="text-sm text-gray-500">Last 30 days</p>
+        </div>
+
+            <!--Total Jobs-->
+        <div class="p-6 bg-white overflow-hidden shadow-sm sm:rounded-lg">
+           <h3 class="text-lg font-medium text-gray-900">Total Jobs</h3>
+           <p class="text-3xl font-bold text-indigo-600">{{$analytics['totalJobs']}}</p>
+           <p class="text-sm text-gray-500">All time</p>
+        </div>
+
+             <!--Total Jobs-->
+        <div class="p-6 bg-white overflow-hidden shadow-sm sm:rounded-lg">
+           <h3 class="text-lg font-medium text-gray-900">Total Applications</h3>
+           <p class="text-3xl font-bold text-indigo-600">{{$analytics['totalApplication']}}</p>
+           <p class="text-sm text-gray-500">All time</p>
+        </div>
+     </div>
+      <!--Most Applied jobs-->
+      
+       <div class="p-6 bg-white overflow-hidden shadow-sm rounded-lg">
+           <h3 class="text-lg font-medium text-gray-900 ">Most Applied Jobs</h3>
+           <div class="overflow-x-auto">
+            <table class="w-full table-fixed divide-y divide-gray-200 ">
+                <thead>
+                    <tr class="text-left">
+                        <td class="py-2 uppercase text-gray-500">Job Title</td>
+                        <td class="py-2 uppercase text-gray-500">Company</td>
+                        <td class="py-2 uppercase text-gray-500">Total Applicationd</td>
+                    </tr>
+
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @foreach ($mostAppliedJobs as $job )
+                     <tr>
+                        <td class="py-4">{{$job->title}}</td>
+                        <td class="py-4">{{$job->company->name}}</td>
+                        <td class="py-4">{{ $job->totalCount}}</td>
+                    </tr>
+                    @endforeach
+                    
+
+
+                </tbody>
+            </table>
+           </div>
+       </div>
+      
+       
+       <!--conversion Rate-->
+       <div class="p-6 bg-white overflow-hidden shadow-sm rounded-lg">
+           <h3 class="text-lg font-medium text-gray-900 ">Conversion Rates</h3>
+           <div>
+            <table class="w-full table-fixed divide-y divide-gray-200 ">
+                <thead>
+                    <tr class="text-left">
+                        <td class="py-2 uppercase text-gray-500">Job Title</td>
+                        <td class="py-2 uppercase text-gray-500">views</td>
+                        <td class="py-2 uppercase text-gray-500">Applications</td>
+                         <td class="py-2 uppercase text-gray-500">Conversion Rate</td>
+                    </tr>
+
+                </thead>
+                <tbody class="divide-y divide-gray-200">
+                    @foreach ($conversionRates as $conversionRate )
+                            <tr>
+                        <td class="py-4">{{ $conversionRate->title }}</td>
+                        <td class="py-4">{{$conversionRate->viewCount}}</td>
+                        <td class="py-4">{{ $conversionRate->totalCount }}</td>
+                        <td class="py-4">{{ $conversionRate->conversionrate }}%</td>
+                    </tr>
+                    @endforeach
+             
+
+                    
+
+                </tbody>
+            </table>
+           </div>
+       </div>
+       </div>
+
+    </div>
+</x-app-layout>
